@@ -34,6 +34,10 @@ jobs:
           mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
           cp profile.mobileprovision "$HOME/Library/MobileDevice/Provisioning Profiles/"
           echo "TEAM_ID=$TEAM_ID" >> "$GITHUB_ENV"
+          echo "--- 验证解码结果 ---"
+          ls -la cert.p12 profile.mobileprovision
+          md5 cert.p12
+          echo "P12_PASSWORD_LEN=${#P12_PASSWORD}"
 
       - name: 导入证书到 Keychain
         env:
