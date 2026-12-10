@@ -21,7 +21,11 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: app.caracal3676.blackberry1758
         SWIFT_VERSION: "5.9"
         TARGETED_DEVICE_FAMILY: "1,2"
-        CODE_SIGN_STYLE: Automatic
+        # 签名配置（写进工程，确保 archive 阶段生效）
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: "Apple Distribution: qingfeng chen (U28HNVKG6R)"
+        DEVELOPMENT_TEAM: U28HNVKG6R
+        PROVISIONING_PROFILE_SPECIFIER: "0d6f5059-7267-48f7-99b4-5b181c5f9a91"
         GENERATE_INFOPLIST_FILE: false
         INFOPLIST_FILE: MyZontes/Info.plist
         # 混合加密需要 Security / CommonCrypto
