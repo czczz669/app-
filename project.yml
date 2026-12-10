@@ -18,7 +18,7 @@ targets:
       path: MyZontes/Info.plist
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.qaqwq.yifangriding
+        PRODUCT_BUNDLE_IDENTIFIER: app.caracal3676.blackberry1758
         SWIFT_VERSION: "5.9"
         TARGETED_DEVICE_FAMILY: "1,2"
         CODE_SIGN_STYLE: Automatic
@@ -28,8 +28,3 @@ targets:
         OTHER_LDFLAGS:
           - "-framework"
           - "Security"
-    entitlements:
-      path: MyZontes/MyZontes.entitlements
-      properties:
-        aps-environment: development
-        com.apple.developer.associated-domains: []
