@@ -23,6 +23,7 @@ struct LoginView: View {
 
             if let errorText {
                 Text(errorText).foregroundColor(.red).font(.footnote)
+                    .multilineTextAlignment(.center)
             }
 
             Button {
@@ -36,6 +37,10 @@ struct LoginView: View {
             }
             .buttonStyle(.borderedProminent)
             .disabled(phone.isEmpty || password.isEmpty || isLoggingIn)
+
+            if phone.isEmpty || password.isEmpty {
+                Text("请先输入手机号和密码").font(.caption).foregroundColor(.secondary)
+            }
         }
         .padding()
     }

@@ -103,12 +103,38 @@ final class APIClient {
         req.setValue(enc.encryptedKey, forHTTPHeaderField: "x-mgs-encryption")
         req.httpBody = body.data(using: .utf8)
 
-        let (data, _) = try await session.data(for: req)
-        return try JSONDecoder().decode(LoginResponse.self, from: data)
+        let (data, response) = try await session.data(for: req)
+        let httpStatus = (response as? HTTPURLResponse)?.statusCode ?? -1
+        let bodyStr = String(data: data, encoding: .utf8) ?? "<binary \(data.count) bytes>"
+        print("[Login] HTTP \(httpStatus) body: \(bodyStr.prefix(500))")
+
+        if httpStatus != 200 {
+            throw ZTError.serverError("HTTP \(httpStatus): \(bodyStr.prefix(180))")
+        }
+        do {
+            let resp = try JSONDecoder().decode(LoginResponse.self, from: data)
+            if resp.token == nil {
+                throw ZTError.serverError("响应无 token: \(bodyStr.prefix(180))")
+            }
+            return resp
+        } catch let e as ZTError {
+            throw e
+        } catch {
+            throw ZTError.serverError("解析失败: \(bodyStr.prefix(180))")
+        }
     }
 }
 
-enum ZTError: Error {
+enum ZTError: Error, LocalizedError {
     case encryptionFailed
     case invalidResponse
+    case serverError(String)
+
+    var errorDescription: String? {
+        switch self {
+        case .encryptionFailed: return "加密失败"
+        case .invalidResponse: return "响应无效"
+        case .serverError(let msg): return "服务器: \(msg)"
+        }
+    }
 }
