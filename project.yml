@@ -1,0 +1,35 @@
+# MyZontesClone/project.yml —— XcodeGen 配置
+# 用法：Mac 上 `brew install xcodegen` 后，在本目录执行 `xcodegen generate`
+name: MyZontesClone
+
+options:
+  bundleIdPrefix: com.qaqwq
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+
+targets:
+  MyZontes:
+    type: application
+    platform: iOS
+    sources:
+      - MyZontes
+    info:
+      path: MyZontes/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.qaqwq.yifangriding
+        SWIFT_VERSION: "5.9"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGN_STYLE: Automatic
+        GENERATE_INFOPLIST_FILE: false
+        INFOPLIST_FILE: MyZontes/Info.plist
+        # 混合加密需要 Security / CommonCrypto
+        OTHER_LDFLAGS:
+          - "-framework"
+          - "Security"
+    entitlements:
+      path: MyZontes/MyZontes.entitlements
+      properties:
+        aps-environment: development
+        com.apple.developer.associated-domains: []

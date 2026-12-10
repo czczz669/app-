@@ -1,0 +1,114 @@
+// MyZontesClone/MyZontes/Networking/APIClient.swift
+// 复刻自 MyZontes 的 Network4510Client
+import Foundation
+
+final class APIClient {
+    static let shared = APIClient()
+
+    let baseURL = URL(string: "https://tbox.zontesmotor.com/zontespkeapp/api")!
+
+    var token: String?
+
+    private let session: URLSession = {
+        let cfg = URLSessionConfiguration.default
+        cfg.timeoutIntervalForRequest = 30
+        return URLSession(configuration: cfg)
+    }()
+
+    // MARK: - 通用请求
+
+    func get<T: Decodable>(_ path: String,
+                           query: [String: String]? = nil,
+                           auth: Bool = true) async throws -> T {
+        var url = baseURL.appendingPathComponent(path)
+        if let query {
+            var comps = URLComponents(url: url, resolvingAgainstBaseURL: false)
+            comps?.queryItems = query.map { URLQueryItem(name: $0.key, value: $0.value) }
+            if let u = comps?.url { url = u }
+        }
+
+        var req = URLRequest(url: url)
+        req.httpMethod = "GET"
+        req.setValue("application/json", forHTTPHeaderField: "Accept")
+        if auth, let token { req.setValue(token, forHTTPHeaderField: "x-token") }
+
+        let (data, _) = try await session.data(for: req)
+        return try JSONDecoder().decode(T.self, from: data)
+    }
+
+    // MARK: - 业务接口
+
+    /// 用户中心
+    func getUserCenterData() async throws -> APIResponse<UserCenterData> {
+        try await get("/pkeapp/gx/pke/carData/getUserCenterData")
+    }
+
+    /// 车辆列表
+    func getMyMotorList() async throws -> APIResponse<[Vehicle]> {
+        try await get("/pkeapp/motor/getMyMotorList")
+    }
+
+    /// 首页数据（含实时 GPS / 车况）
+    func getHomeData(pkecode: String) async throws -> APIResponse<HomeData> {
+        try await get("/pkeapp/gx/pke/carData/getHomeData",
+                      query: ["pkecode": pkecode])
+    }
+
+    /// 实时车况
+    func getDataService() async throws -> APIResponse<Vehicle> {
+        try await get("/pkeapp/gx/pke/carData/getDataService")
+    }
+
+    /// 授权列表
+    func getAuthorizationList() async throws -> APIResponse<AuthorizationList> {
+        try await get("/pkeapp/gx/pke/authorization/getList")
+    }
+
+    /// 静态资源路径
+    func getFileBaseUrl() async throws -> APIResponse<FileBaseUrl> {
+        try await get("/pkeapp/file/baseUrl")
+    }
+
+    /// 历史轨迹
+    func getHistoryLocation(pkecode: String,
+                            start: String,
+                            end: String) async throws -> APIResponse<[LocationPoint]> {
+        let path = "/pkeapp/hbaseLocation/selectByCarCodeHbase/\(pkecode)"
+        return try await get(path, query: ["startTime": start, "endTime": end])
+    }
+
+    // MARK: - 登录（MSBOX 协议）
+
+    func login(phone: String, password: String) async throws -> LoginResponse {
+        // 1. RSA 加密密码
+        guard let encPassword = ZTCrypto.rsaEncrypt(password) else {
+            throw ZTError.encryptionFailed
+        }
+
+        // 2. 组装 MSBOX 请求体
+        let payload: [String: Any] = [
+            "phone": phone,
+            "password": encPassword
+        ]
+        guard let jsonData = try? JSONSerialization.data(withJSONObject: payload),
+              let enc = ZTCrypto.encryptPayload(jsonData) else {
+            throw ZTError.encryptionFailed
+        }
+
+        // 3. 拼 operation 协议格式
+        let body = "Operation-Type=com.tayo.msbox.login&Request-Data=\(enc.requestData)"
+        var req = URLRequest(url: baseURL.appendingPathComponent("login"))
+        req.httpMethod = "POST"
+        req.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
+        req.setValue(enc.encryptedKey, forHTTPHeaderField: "x-mgs-encryption")
+        req.httpBody = body.data(using: .utf8)
+
+        let (data, _) = try await session.data(for: req)
+        return try JSONDecoder().decode(LoginResponse.self, from: data)
+    }
+}
+
+enum ZTError: Error {
+    case encryptionFailed
+    case invalidResponse
+}
