@@ -77,6 +77,10 @@ struct Vehicle: Decodable, Identifiable {
     let coordinateSystem: String?     // gcj02 / wgs84
     let parkingBrakeAlarm: Bool?
     let emergencyStopSignal: Bool?
+    // 车辆图片（CDN 文件名）
+    let carLightImg: String?
+    let indexImg: String?
+    let smallImg: String?
 
     var location: (lat: Double, lon: Double)? {
         guard let latitude, let longitude else { return nil }
@@ -95,6 +99,7 @@ struct Vehicle: Decodable, Identifiable {
         case frontTireBar, frontTireKPa, rearTireBar, rearTireKPa
         case ambientLight, supportsAmbientLight, coordinateSystem
         case parkingBrakeAlarm, emergencyStopSignal
+        case carLightImg, indexImg, smallImg
     }
 }
 
