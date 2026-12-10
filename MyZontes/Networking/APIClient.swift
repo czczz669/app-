@@ -129,7 +129,11 @@ final class APIClient {
 
         // 3. 拼 operation 协议格式
         let body = "Operation-Type=com.tayo.msbox.login&Request-Data=\(enc.requestData)"
-        var req = URLRequest(url: baseURL.appendingPathComponent("login"))
+        // 登录路径：/pkeapp/gx/pke/login（mPaaS 网关，非 /login）
+        guard let loginURL = URL(string: baseURL.absoluteString + "/pkeapp/gx/pke/login") else {
+            throw ZTError.serverError("登录 URL 无效")
+        }
+        var req = URLRequest(url: loginURL)
         req.httpMethod = "POST"
         req.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
         req.setValue(enc.encryptedKey, forHTTPHeaderField: "x-mgs-encryption")
