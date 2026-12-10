@@ -3,11 +3,16 @@
 <plist version="1.0">
 <dict>
 	<key>method</key>
-	<string>development</string>
-	<key>compileBitcode</key>
-	<false/>
+	<string>release-testing</string>
 	<key>signingStyle</key>
 	<string>manual</string>
+	<key>teamID</key>
+	<string>U28HNVKG6R</string>
+	<key>provisioningProfiles</key>
+	<dict>
+		<key>app.caracal3676.blackberry1758</key>
+		<string>00008150-001939D90252401C5M48TP</string>
+	</dict>
 	<key>stripSwiftSymbols</key>
 	<true/>
 	<key>thinning</key>
