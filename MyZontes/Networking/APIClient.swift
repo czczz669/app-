@@ -77,6 +77,38 @@ final class APIClient {
         return try await get(path, query: ["startTime": start, "endTime": end])
     }
 
+    // MARK: - 深度补全接口（逆向报告第 13 节，路径为推断，需实测确认）
+
+    /// 公告/通知
+    func getNotice() async throws -> APIResponse<[Announcement]> {
+        try await get("/pkeapp/gx/pke/notice/getNotice")
+    }
+
+    /// 通知列表
+    func getNotificationList() async throws -> APIResponse<[Announcement]> {
+        try await get("/pkeapp/gx/pke/notice/getNotificationList")
+    }
+
+    /// 报警记录
+    func getAlarmRecordList() async throws -> APIResponse<[AlarmRecord]> {
+        try await get("/pkeapp/gx/pke/alarm/getAlarmRecordList")
+    }
+
+    /// 授权历史
+    func getAuthHistoryList() async throws -> APIResponse<[AuthHistory]> {
+        try await get("/pkeapp/gx/pke/authorization/getAuthHistoryList")
+    }
+
+    /// 授权菜单
+    func getAuthMenuList() async throws -> APIResponse<[Authorization]> {
+        try await get("/pkeapp/gx/pke/authorization/getAuthMenuList")
+    }
+
+    /// App 版本
+    func getAppVersion() async throws -> APIResponse<String> {
+        try await get("/pkeapp/gx/pke/app/getAppVersion")
+    }
+
     // MARK: - 登录（MSBOX 协议）
 
     func login(phone: String, password: String) async throws -> LoginResponse {

@@ -59,6 +59,24 @@ struct Vehicle: Decodable, Identifiable {
     let course: String?
     let firmWareCode: String?
     let faultCode: String?
+    // 深度补全（逆向报告第 13 节）
+    let rangeKM: Int?                 // 续航
+    let range: Int?
+    let odometerKM: Double?           // 总里程
+    let totalMileageKM: Double?
+    let tripMileageKM: Double?
+    let maxSpeedKPH: Int?
+    let averageSpeedKPH: Double?
+    let serviceRemainingKM: Int?      // 保养剩余
+    let frontTireBar: Double?
+    let frontTireKPa: Double?
+    let rearTireBar: Double?
+    let rearTireKPa: Double?
+    let ambientLight: String?         // 氛围灯
+    let supportsAmbientLight: Bool?
+    let coordinateSystem: String?     // gcj02 / wgs84
+    let parkingBrakeAlarm: Bool?
+    let emergencyStopSignal: Bool?
 
     var location: (lat: Double, lon: Double)? {
         guard let latitude, let longitude else { return nil }
@@ -72,6 +90,11 @@ struct Vehicle: Decodable, Identifiable {
         case speedAverage, tripMileage, tripMaxSpeed, odomileages
         case maintenanceMileage, rideTimes, pressureFront, pressureRear
         case waterTemp, course, firmWareCode, faultCode
+        case rangeKM, range, odometerKM, totalMileageKM, tripMileageKM
+        case maxSpeedKPH, averageSpeedKPH, serviceRemainingKM
+        case frontTireBar, frontTireKPa, rearTireBar, rearTireKPa
+        case ambientLight, supportsAmbientLight, coordinateSystem
+        case parkingBrakeAlarm, emergencyStopSignal
     }
 }
 
@@ -160,5 +183,55 @@ struct LoginResponse: Decodable {
     enum CodingKeys: String, CodingKey {
         case token = "x-token"
         case userCode
+    }
+}
+
+// MARK: - 公告（深度补全，逆向报告 13.2）
+
+struct Announcement: Decodable, Identifiable {
+    let id = UUID()
+    let title: String?
+    let body: String?
+    let content: String?
+    let callout: String?
+    let confirm: String?
+    let groupCode: String?
+    let scanInstruction: String?
+    let doNotShowAgain: Bool?
+
+    enum CodingKeys: String, CodingKey {
+        case title, body, content, callout, confirm
+        case groupCode, scanInstruction, doNotShowAgain
+    }
+}
+
+struct NoticeList: Decodable {
+    let notices: [Announcement]?
+}
+
+// MARK: - 报警记录（深度补全，逆向报告 13.3）
+
+struct AlarmRecord: Decodable, Identifiable {
+    let id = UUID()
+    let type: String?
+    let message: String?
+    let time: String?
+    let alarm: String?
+
+    enum CodingKeys: String, CodingKey {
+        case type, message, time, alarm
+    }
+}
+
+// MARK: - 授权历史（深度补全，逆向报告 13.1）
+
+struct AuthHistory: Decodable, Identifiable {
+    let id = UUID()
+    let byUserCode: String?
+    let action: String?
+    let time: String?
+
+    enum CodingKeys: String, CodingKey {
+        case byUserCode, action, time
     }
 }
