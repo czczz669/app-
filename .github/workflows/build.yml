@@ -28,7 +28,7 @@ jobs:
           echo "$PEM_BASE64" | base64 --decode > cert.pem
           echo "$PROVISION_BASE64" | base64 --decode > profile.mobileprovision
           mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
-          cp profile.mobileprovision "$HOME/Library/MobileDevice/Provisioning Profiles/"
+          cp profile.mobileprovision "$HOME/Library/MobileDevice/Provisioning Profiles/0d6f5059-7267-48f7-99b4-5b181c5f9a91.mobileprovision"
           echo "TEAM_ID=$TEAM_ID" >> "$GITHUB_ENV"
           echo "--- 验证解码结果 ---"
           ls -la cert.pem profile.mobileprovision
@@ -61,8 +61,7 @@ jobs:
             CODE_SIGN_STYLE=Manual \
             DEVELOPMENT_TEAM="$TEAM_ID" \
             PRODUCT_BUNDLE_IDENTIFIER="$BUNDLE_ID" \
-            PROVISIONING_PROFILE_SPECIFIER="" \
-            -allowProvisioningUpdates
+            PROVISIONING_PROFILE_SPECIFIER="0d6f5059-7267-48f7-99b4-5b181c5f9a91"
 
       - name: 导出 IPA
         run: |
