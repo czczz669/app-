@@ -25,7 +25,7 @@ targets:
         CODE_SIGN_STYLE: Manual
         CODE_SIGN_IDENTITY: "Apple Distribution: qingfeng chen (U28HNVKG6R)"
         DEVELOPMENT_TEAM: U28HNVKG6R
-        PROVISIONING_PROFILE_SPECIFIER: "0d6f5059-7267-48f7-99b4-5b181c5f9a91"
+        PROVISIONING_PROFILE_SPECIFIER: "00008150-001939D90252401C5M48TP"
         GENERATE_INFOPLIST_FILE: false
         INFOPLIST_FILE: MyZontes/Info.plist
         # 混合加密需要 Security / CommonCrypto
