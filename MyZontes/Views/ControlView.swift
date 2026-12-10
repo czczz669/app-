@@ -127,16 +127,37 @@ struct ControlView: View {
             RoundedRectangle(cornerRadius: 24)
                 .fill(RadialGradient(colors: [ZT.blue.opacity(0.12), ZT.bg],
                                      center: .center, startRadius: 10, endRadius: 220))
-            VStack(spacing: 8) {
-                Image(systemName: "bicycle")
-                    .font(.system(size: 90, weight: .light))
-                    .foregroundColor(ZT.sub.opacity(0.6))
-                if let plate = vehicle?.carNumber {
-                    Text("车牌 \(plate)").font(.system(size: 11)).foregroundColor(ZT.muted)
+            if let url = vehicleImageURL {
+                AsyncImage(url: url) { phase in
+                    switch phase {
+                    case .success(let img):
+                        img.resizable().scaledToFit().frame(maxHeight: 160)
+                    default:
+                        scooterPlaceholder
+                    }
                 }
+            } else {
+                scooterPlaceholder
             }
         }
         .frame(height: 180)
+    }
+
+    private var vehicleImageURL: URL? {
+        guard let img = vehicle?.carLightImg, !img.isEmpty else { return nil }
+        // CDN: https://www.sharpon.com/Tayoimg/GX/Box/MotorPic/{img}
+        return URL(string: "https://www.sharpon.com/Tayoimg/GX/Box/MotorPic/\(img)")
+    }
+
+    private var scooterPlaceholder: some View {
+        VStack(spacing: 8) {
+            Image(systemName: "bicycle")
+                .font(.system(size: 90, weight: .light))
+                .foregroundColor(ZT.sub.opacity(0.6))
+            if let plate = vehicle?.carNumber {
+                Text("车牌 \(plate)").font(.system(size: 11)).foregroundColor(ZT.muted)
+            }
+        }
     }
 
     // MARK: - 位置栏
