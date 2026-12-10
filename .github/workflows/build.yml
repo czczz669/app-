@@ -1,5 +1,4 @@
-# 云端构建 IPA —— GitHub Actions 自动构建流水线
-# 无需 Mac，用 GitHub 免费 macOS runner 编译签名出 IPA
+# 云端构建 IPA —�?GitHub Actions 自动构建流水�?# 无需 Mac，用 GitHub 免费 macOS runner 编译签名�?IPA
 
 name: Build MyZontes IPA
 
@@ -7,23 +6,21 @@ on:
   workflow_dispatch:
     inputs:
       bundle_id:
-        description: 'Bundle ID（默认 app.caracal3676.blackberry1758，与描述文件匹配）'
+        description: 'Bundle ID（默�?app.caracal3676.blackberry1758，与描述文件匹配�?
         required: false
         default: 'app.caracal3676.blackberry1758'
 
 jobs:
   build:
-    runs-on: macos-14
+    runs-on: macos-latest
 
     steps:
-      - name: 检出代码
-        uses: actions/checkout@v4
+      - name: 检出代�?        uses: actions/checkout@v4
 
       - name: 安装 XcodeGen
         run: brew install xcodegen
 
-      - name: 解码证书与描述文件
-        env:
+      - name: 解码证书与描述文�?        env:
           PEM_BASE64: ${{ secrets.PEM_BASE64 }}
           PROVISION_BASE64: ${{ secrets.PROVISION_BASE64 }}
           TEAM_ID: ${{ secrets.TEAM_ID }}
@@ -38,7 +35,7 @@ jobs:
           md5 cert.pem
           grep -c "BEGIN" cert.pem
 
-      - name: 导入证书到 Keychain
+      - name: 导入证书�?Keychain
         run: |
           security create-keychain -p "" build.keychain
           security default-keychain -s build.keychain
