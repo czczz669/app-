@@ -1,5 +1,4 @@
 // MyZontesClone/MyZontes/MyZontesApp.swift
-// SwiftUI 入口
 import SwiftUI
 
 @main
@@ -11,7 +10,7 @@ struct MyZontesCloneApp: App {
         WindowGroup {
             Group {
                 if auth.isLoggedIn {
-                    HomeView()
+                    MainTabView()
                         .environmentObject(model)
                         .environmentObject(auth)
                 } else {
@@ -19,6 +18,7 @@ struct MyZontesCloneApp: App {
                         .environmentObject(auth)
                 }
             }
+            .preferredColorScheme(.dark)
             .task {
                 if auth.isLoggedIn {
                     await model.refreshAll()

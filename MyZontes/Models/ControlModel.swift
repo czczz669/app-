@@ -13,6 +13,7 @@ enum ControlAction: String, CaseIterable {
     case unlock
     case lock
     case seat
+    case tank
     case seatDoublePress
     case autoLock
     case autoUnlock
@@ -23,6 +24,7 @@ enum ControlAction: String, CaseIterable {
         case .unlock: return "解锁"
         case .lock: return "上锁"
         case .seat: return "开座桶"
+        case .tank: return "开油箱"
         case .seatDoublePress: return "双击座桶"
         case .autoLock: return "自动上锁"
         case .autoUnlock: return "自动解锁"
@@ -35,6 +37,7 @@ enum ControlAction: String, CaseIterable {
         case .unlock: return "lock.open.fill"
         case .lock: return "lock.fill"
         case .seat, .seatDoublePress: return "shippingbox.fill"
+        case .tank: return "fuelpump.fill"
         case .autoLock, .autoUnlock: return "key.fill"
         case .find: return "light.beacon.max.fill"
         }
